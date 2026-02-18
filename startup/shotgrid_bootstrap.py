@@ -59,7 +59,8 @@ def start_toolkit_classic():
         return
     try:
         # Deserialize the environment context
-        context = sgtk.context.deserialize(env_context)
+        fixed_context = env_context.replace("\r", "")
+        context = sgtk.Context.deserialize(fixed_context)
     except Exception as e:
         sp.logging.error(
             "ShotGrid: Could not create context! ShotGrid Pipeline Toolkit will "
@@ -82,6 +83,14 @@ def start_toolkit_classic():
 
 
 def start_plugin():
+    # import sys
+    # pybin = 'J:/tools/rez_packages/pydevd_pycharm/231.8109.91/python-3/python'
+    # if pybin not in sys.path:
+    #     sys.path.append(pybin)
+    #
+    # import pydevd_pycharm, pydevd
+    # pydevd.stoptrace()
+    # pydevd_pycharm.settrace('localhost', port=4585, stdoutToServer=True, stderrToServer=True, suspend=False)
 
     # Verify sgtk can be loaded.
     try:
@@ -111,4 +120,11 @@ def start_plugin():
     for var in del_vars:
         if var in os.environ:
             del os.environ[var]
+
+
+def close_plugin():
+    import sgtk
+
+    engine = sgtk.platform.current_engine()
+    engine.destroy_engine()
 

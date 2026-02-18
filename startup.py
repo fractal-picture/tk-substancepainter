@@ -101,11 +101,11 @@ class SubstancePainterLauncher(SoftwareLauncher):
         bootstrap_script_filepath = os.path.join(
             self.disk_location, "startup", "shotgrid_bootstrap.py"
         )
-        # Copy the bootstrap python script to the user's substance python startup dir
-        # This will make substance import the code automatically during launch
-        self.copy_file(
-            bootstrap_script_filepath, user_python_startup_directory, overwrite=True
-        )
+        # # Copy the bootstrap python script to the user's substance python startup dir
+        # # This will make substance import the code automatically during launch
+        # self.copy_file(
+        #     bootstrap_script_filepath, user_python_startup_directory, overwrite=True
+        # )
 
         # Copy the ShotGrid export presets to the user's substance painter documents
         # If exports presets already exists, leave them untouched
@@ -121,7 +121,7 @@ class SubstancePainterLauncher(SoftwareLauncher):
 
         required_env = {}
         required_env["SGTK_ENGINE"] = self.engine_name
-        required_env["SGTK_CONTEXT"] = sgtk.context.serialize(self.context)
+        required_env["SGTK_CONTEXT"] = sgtk.Context.serialize(self.context)
 
         # Pass the file to open to the engine via an environment variable.
         if file_to_open:

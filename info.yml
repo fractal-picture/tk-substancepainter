@@ -26,7 +26,7 @@ configuration:
         type: bool
         description: "Controls whether toolkit should attempt to automatically adjust its
                      context every time the currently loaded file changes. Defaults to True."
-        default_value: True
+        default_value: true
 
     change_context_on_new_project:
         type: bool
@@ -34,7 +34,7 @@ configuration:
                      project is created and the path to the mesh loaded is recognized as a valid context.
                      By default is turned off, so when a new project is created right after 'New File'
                      is clicked, the context is preserved."
-        default_value: False
+        default_value: false
 
     compatibility_dialog_min_version:
         type: int

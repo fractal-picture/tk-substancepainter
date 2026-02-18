@@ -30,7 +30,7 @@ import substance_painter as sp
 HookBaseClass = sgtk.get_hook_baseclass()
 
 
-SESSION_PUBLISH_TYPE = "Substance Painter Project File"
+SESSION_PUBLISH_TYPE = "scene"
 
 
 class SubstancePainterSessionCollector(HookBaseClass):
@@ -97,10 +97,12 @@ class SubstancePainterSessionCollector(HookBaseClass):
         )
 
         # Create an item for each texture set
-        all_texture_sets = sp.textureset.all_texture_sets()
+        # all_texture_sets = sp.textureset.all_texture_sets()
 
-        for texture_set in all_texture_sets:
-            self.create_texture_set_export_item(settings, session_item, texture_set)
+        # for texture_set in all_texture_sets:
+        #     self.create_texture_set_export_item(settings, session_item, texture_set)
+
+        self.collect_texture_sets()
 
     def collect_current_substancepainter_session(self, settings, parent_item):
         """
@@ -155,6 +157,30 @@ class SubstancePainterSessionCollector(HookBaseClass):
 
         return session_item
 
+    def collect_texture_sets(self, settings, parent_item):
+        # Create an item for each texture set
+        all_texture_sets = sp.textureset.all_texture_sets()
+
+        entity = self.parent.context.entity
+        item = parent_item.create_item(
+            "substancepainter.textures",
+            "Textures",
+            f"{entity['name']} Textures"
+        )
+
+        # Store the sp texture set (type: substance_painter.textureset.TextureSet) on the item
+        item.properties["texture_sets"] = all_texture_sets
+        item.properties["publish_type"] = 'texture'
+        item.properties["publish_name"] = 'texture'
+
+        # get the icon path to display for this item
+        icon_path = os.path.join(
+            self.disk_location, os.pardir, "icons", "texture_set_icon.png"
+        )
+        item.set_icon_from_path(icon_path)
+
+        return item
+
     def create_texture_set_export_item(self, settings, parent_item, texture_set):
         item = parent_item.create_item(
             "substancepainter.textureset",
@@ -164,6 +190,8 @@ class SubstancePainterSessionCollector(HookBaseClass):
 
         # Store the sp texture set (type: substance_painter.textureset.TextureSet) on the item
         item.properties["texture_set"] = texture_set
+        item.properties["publish_type"] = 'texture'
+        item.properties["publish_name"] = 'texture'
 
         # get the icon path to display for this item
         icon_path = os.path.join(
